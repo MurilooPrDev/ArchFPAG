@@ -7,25 +7,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: archlinux:latest
-      options: --privileged
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
-        run: |
-          pacman -Syu --noconfirm archiso mkinitcpio
-
-      - name: Build ISO
-        run: |
-          # Criando pasta de trabalho e gerando a ISO
-          mkdir -p out
-          mkarchiso -v -w work -o out .
-
-      - name: Upload ISO
-        uses: actions/upload-artifact@v4
+      - name: Build ISO (The Real Way)
+        uses: svenstaro/archiso-action@v6
         with:
-          name: ArchFPAG-ISO
-          path: out/*.iso
+          image-name: ArchFPAG-ReLang.iso
+          temp-dir: /tmp/archiso
