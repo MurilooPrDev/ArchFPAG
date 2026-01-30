@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar ArchFPAG
+Comment=Instalar o sistema permanentemente no HD
+Exec=pkexec calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;
