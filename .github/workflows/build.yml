@@ -5,20 +5,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  archiso_job:
+  build:
     runs-on: ubuntu-latest
-    name: Build ISO
+    container:
+      image: archlinux:latest
+      options: --privileged
     steps:
-      - name: Checkout repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Install Dependencies
+        run: |
+          pacman -Syu --noconfirm archiso mkinitcpio
+
       - name: Build ISO
-        uses: anton-yurchenko/archiso-action@v3
-        with:
-          iso_name: ArchFPAG
-          # O path '.' assume que seu profiledef.sh está na raiz
-          path: .
-          
+        run: |
+          # Criando pasta de trabalho e gerando a ISO
+          mkdir -p out
+          mkarchiso -v -w work -o out .
+
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
