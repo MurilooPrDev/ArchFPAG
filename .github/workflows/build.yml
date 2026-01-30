@@ -1,7 +1,7 @@
 name: Build ArchFPAG
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -12,13 +12,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build ISO via Archiso Action
-        uses: archimg/archiso-action@v2
+      - name: Build ISO
+        uses: anton-yurchenko/archiso-action@v3
         with:
-          iso_name: ArchFPAG-ReLang
+          iso_name: ArchFPAG
+          # O path '.' assume que seu profiledef.sh está na raiz
           path: .
           
-      - name: Upload ISO Artifact
+      - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
           name: ArchFPAG-ISO
