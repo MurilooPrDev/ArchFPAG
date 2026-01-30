@@ -1,23 +1,24 @@
-name: Build ArchFPAG ISO
-on: 
-  workflow_dispatch:
+name: Build ArchFPAG
+on:
   push:
-    branches: [ master, main ]
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
-  build-iso:
+  archiso_job:
     runs-on: ubuntu-latest
+    name: Build ISO
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build ISO using Archiso
-        uses: jscasvi/archiso-action@v1
+      - name: Build ISO via Archiso Action
+        uses: archimg/archiso-action@v2
         with:
-          profile_path: '.'
-          out_path: 'out'
-
-      - name: Upload Finished ISO
+          iso_name: ArchFPAG-ReLang
+          path: .
+          
+      - name: Upload ISO Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ArchFPAG-ISO
